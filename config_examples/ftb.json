@@ -97,7 +97,9 @@
     "depth": 110,
     "poolFee": 1,
     "networkFee": 0,
-    "donations": {}
+    "donations": {
+      "FifPrT6pL7gFUZjW2BVB2S9yoY1ASKwB17": 1
+    }
   },
   "api": {
     "enabled": true,
