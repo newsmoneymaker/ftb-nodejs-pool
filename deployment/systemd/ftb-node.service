@@ -1,0 +1,19 @@
+[Unit]
+Description=FortuneBlock node (fortuneblockd): the chain, the block templates and the pool wallet
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ftbpool
+# ftb.conf: server=1, listen=1, rpcuser/rpcpassword, rpcbind=127.0.0.1, rpcport=27776, port=27777, peers found via the built-in DNS seeds (no addnode needed), see docs/INSTALL.md
+ExecStart=/opt/ftb/bin/fortuneblockd -datadir=/opt/ftb/data -conf=/opt/ftb/data/ftb.conf -printtoconsole
+Restart=on-failure
+RestartSec=30
+LimitNOFILE=65536
+TimeoutStopSec=180
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

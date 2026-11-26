@@ -1,0 +1,17 @@
+[Unit]
+Description=FortuneBlock pool: charts data collector (hash rate, difficulty, miners, workers on the home page)
+After=ftb-pool-redis.service ftb-pool-api.service
+Requires=ftb-pool-redis.service
+[Service]
+Type=simple
+User=ftbpool
+WorkingDirectory=/opt/ftb-nodejs-pool
+ExecStart=/usr/bin/node /opt/ftb-nodejs-pool/init.js -module=chartsDataCollector
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

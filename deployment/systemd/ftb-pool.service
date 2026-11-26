@@ -1,0 +1,19 @@
+[Unit]
+Description=FortuneBlock pool: stratum server (miners, share checking with the ftbhash helper, block submission)
+After=ftb-pool-redis.service ftb-node.service
+Requires=ftb-pool-redis.service
+[Service]
+Type=simple
+User=ftbpool
+WorkingDirectory=/opt/ftb-nodejs-pool
+ExecStart=/usr/bin/node /opt/ftb-nodejs-pool/init.js -module=pool
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+# ports below 1024 need this:
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+
+[Install]
+WantedBy=multi-user.target

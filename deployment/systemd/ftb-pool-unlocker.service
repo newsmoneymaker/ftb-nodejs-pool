@@ -1,0 +1,17 @@
+[Unit]
+Description=FortuneBlock pool: block unlocker (credits the miners after the coinbase maturity)
+After=ftb-pool-redis.service ftb-node.service
+Requires=ftb-pool-redis.service
+[Service]
+Type=simple
+User=ftbpool
+WorkingDirectory=/opt/ftb-nodejs-pool
+ExecStart=/usr/bin/node /opt/ftb-nodejs-pool/init.js -module=unlocker
+Restart=always
+RestartSec=15
+TimeoutStopSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
